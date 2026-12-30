@@ -11,10 +11,10 @@ class RecordVisits
     public function handle(Request $request, Closure $next)
     {
         if (config('traffic.enabled')) {
-            Traffic::record(
-                $request->ip(),
-                $request->userAgent()
-            );
+            $ip = $request->ip() ?? 'Unknown';
+            $userAgent = $request->userAgent() ?? 'Unknown';
+
+            Traffic::record($ip, $userAgent);
         }
 
         return $next($request);
